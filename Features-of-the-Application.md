@@ -9,7 +9,9 @@ The other lines represent transceivers IP addresses of the other users and their
 The file can be modified acording to the wanted network architecture up to four users.
 
 
-### Socket Part
+### Sender side
+
+### Receiver Side
 
 ### Processing on Data
 
