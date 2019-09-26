@@ -13,6 +13,9 @@ The file can be modified acording to the wanted network architecture up to four 
 
 ### Receiver Side
 
+On the receiver side, when the user hit the connect button a thread is launched constantly listening for input streams. It handles bytes processing to make the connection with interfaces.
+
+
 ### Processing on Data
 
 ### EvoLogics Web Interface
