@@ -1,3 +1,28 @@
+
+## Front-end
+
+### Main Interface
+
+The main interface is composed by : 
+
+* TextAreas to display dynamic texts using JTextArea
+* Labels for static texts and icons using JLabels
+* A connection button to start a conversation with a new user
+* A menu bar for options on the top of the window application using JMenuBar
+* A combo box which indicates the remote addresses of other users using JComboBox (startic)
+
+For the icons : 
+
+* To send a message
+* <icon épingle> To select a file to sent by using a file chooser 
+* <terminal icon> To send AT commands to the transceiver
+* <Scaling icon> To select an image width and height. Also displays the corresponding aspect ratio
+
+### AT Commands Interface
+
+### Scaling Option Interface
+
+
 ## Back-end
 
 ### Addressing Configuration
@@ -11,13 +36,38 @@ The file can be modified acording to the wanted network architecture up to four 
 
 ### Sender side
 
+When the user hit the connect button the application is establishing a TCP connection with the transceiver by creating a socket on the transceiver address port 9200 waiting to bind.
+
+Sending data uses EvoLogics transceivers data mode where all incoming host data is treated as burst data.
+
+
 ### Receiver Side
 
-On the receiver side, when the user hit the connect button a thread is launched constantly listening for input streams. It handles bytes processing to make the connection with interfaces.
-A timer has been implemented
+Once the socket is created port 9200, a random source port is allocated to the computer to enable the communication between the computer and the transceiver. A thread is then launched, constantly listening for input streams. It handles bytes processing and make the connection with interfaces.
+A timer of 15 seconds has been implemented in the thread to face data losses when a file is being received and ask for retransmission.
+
+A listen mode has been implemented by setting a remote address of zero. It allows the user to listen to input streams from any sender. The remote address of the sender is then automatically set and data can be exchanged. 
 
 
 ### Processing on Data
+
+Every message and file from output stream is converted into bytes and divided in arrays of size 1024 bytes. Even if an array is not full data are still sent.  
+
+In order for the receiver to differenciate messages from files, the first byte of the header represents the type of the stream.
+
+*  Messages : Header of 1 byte for data type + the string message encoded by a sequences of bytes
+ * Files : Header of 1 byte for data type + x byte(s) encoding the name of the file + 1 byte for the lengh of the file name + y byte(s) encoding the file name + file data encoded by a sequence of bytes 
+* AT commands : No header. A sequence of character begenning by the GTES control sequence +++. The transceiver automatically interpret the command and return the answer. No processing added.
+
+
+It have been seen that if the emission of bytes is too fast, buffers of the reception transceiver are full after little time of transmission and data are lost. So, it has been decided to slow down emission with a 2 second delay between the emission of 1024 Kbytes data block.
+
+File are saved in ./ChatApp/Files/Received. Once the file is received an automatic message will be send to warn the sender that the operation has been done successfully. Otherwise, a message will be send notifying the failure. If the file is an image, when received a window will pop displaying it.
+
+Image files can be rescaled acording to the needs of the user. It uses bilinear interpolation. If a file is rescaled, it is saved in the folder ./ChatApp/Files/Rescaled under .jpeg extension and sent with the name nameHeightxWidth.jpeg. It permits reducing file size and hence speed transmission (very effective for a file size > 50 Kbytes). The aspect ratio is also dislayed when the user hit the apply button. File rescaling is not enabled by default
+
+
+
 
 ### EvoLogics Web Interface
 
@@ -33,26 +83,3 @@ In Advanced Device Settings --> Interface List : Addition of a zlib filter : zl
 ### SPIHT Compression
 
 
-
-## Front-end
-
-### Main Interface
-
-The main interface is composed by : 
-
-* TextAreas to display dynamic texts using JTextArea
-* Labels for static texts and icons using JLabels
-* A connection button to start a conversation with a new user
-* A menu bar for options on the top of the window application using JMenuBar
-* A combo box which indicates the remote address of other user using JComboBox (startic)
-
-For the icons : 
-
-* To send a message
-* <icon épingle> To select a file to sent by using a file chooser 
-* <terminal icon> To send AT commands to the transceiver
-* <Scaling icon> To select an image width and height. Also displays the corresponding aspect ratio
-
-### AT Commands Interface
-
-### Scaling Option Interface
