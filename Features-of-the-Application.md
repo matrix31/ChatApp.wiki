@@ -93,6 +93,6 @@ The idea of making a progressive file transfert is reinforced by the fact that l
 
 The code of classes Endcoding.java, List.java, Node.java and SPIHT.java in package SPIHT use the paper that can be find [here](https://www.creative-mathematics.cunbm.utcluj.ro/wp-content/uploads/2005_vol_14/creative_2005_14_087_094.pdf). We can question the readability of the code in the paper which can alterate the running of the algorithm.
 
-The SPIHT algorithm needs one dimensional DWT coefficient float array in input that can be calculte using [JWave](https://github.com/cscheiblich/JWave) project (imported in the library folder of the application).
+The SPIHT algorithm needs one dimensional DWT coefficient float array in input that can be calculate using [JWave](https://github.com/cscheiblich/JWave) project (imported in the library folder of the application).
 Another class Pixels.class has been implemented to do the input image pixels processing. A main class has been added to make tests. 
 
