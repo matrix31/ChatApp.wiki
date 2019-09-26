@@ -9,7 +9,7 @@ The main interface is composed by :
 * Labels for static texts and icons using JLabels
 * A connection button to start a conversation with a new user
 * A menu bar for options on the top of the window application using JMenuBar
-* A combo box which indicates the remote addresses of other users using JComboBox (startic)
+* A combo box which indicates the remote addresses of other users using JComboBox (static)
 
 For the icons : 
 
@@ -20,7 +20,13 @@ For the icons :
 
 ### AT Commands Interface
 
+The aim of this interface is to communicate with the transceiver by sending AT commands. Each entered command is interpreted by the transceiver and each answer is displayed. If the input is not an AT command it won't be interpreted. It used two text areas (JTextArea). AT commands can be found in EvoLogics manuals provided with the sofware. 
+
 ### Scaling Option Interface
+
+This interface provide to the user the choice of rescaling files to send. The user can choose default values of height and width or enter wanted values using two combo boxes (JComboBox). When the apply button is hit the aspect ratio (width/height) is displayed using a text field (JtextField).
+
+
 
 
 ## Back-end
@@ -44,9 +50,9 @@ Sending data uses EvoLogics transceivers data mode where all incoming host data 
 ### Receiver Side
 
 Once the socket is created port 9200, a random source port is allocated to the computer to enable the communication between the computer and the transceiver. A thread is then launched, constantly listening for input streams. It handles bytes processing and make the connection with interfaces.
-A timer of 15 seconds has been implemented in the thread to face data losses when a file is being received and ask for retransmission.
+A timer of 15 seconds has been implemented in the thread to face packets losses when a file is being received.If timeout is detected the received will be notify and he can ask for retransmission. 
 
-A listen mode has been implemented by setting a remote address of zero. It allows the user to listen to input streams from any sender. The remote address of the sender is then automatically set and data can be exchanged. 
+A listen mode has been implemented by setting a remote address of zero. It allows the user to listen to input streams from any sender. The remote address of the sender is then automatically set and data can be exchanged.
 
 
 ### Processing on Data
