@@ -17,7 +17,7 @@ For the icons :
 *  The paper plane icon to send a message
 * The paper clip icon to select a file to sent
 * The console icon to send AT commands to the transceiver
-* The scaling icon to select an image width and height. Also displays the corresponding aspect ratio
+* The scaling icon to select an image width and height. It also displays the corresponding aspect ratio
 
 ### AT Commands Interface
 
@@ -28,6 +28,8 @@ The aim of this interface is to communicate with the transceiver by sending AT c
 ### Scaling Option Interface
 
 This interface provide to the user the choice of rescaling files to send. The user can choose default values of height and width or enter wanted values using two combo boxes (JComboBox). When the apply button is hit the aspect ratio (width/height) is displayed using a text field (JtextField).
+
+
 
 
 ## Back-end
