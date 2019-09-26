@@ -1,5 +1,6 @@
-
 ## Front-end
+
+
 
 ### Main Interface
 
@@ -8,25 +9,25 @@ The main interface is composed by :
 * TextAreas to display dynamic texts using JTextArea
 * Labels for static texts and icons using JLabels
 * A connection button to start a conversation with a new user
-* A menu bar for options on the top of the window application using JMenuBar
+*( A menu bar for options on the top of the window application using JMenuBar)
 * A combo box which indicates the remote addresses of other users using JComboBox (static)
 
 For the icons : 
 
-* To send a message
-* <icon épingle> To select a file to sent by using a file chooser 
-* <terminal icon> To send AT commands to the transceiver
-* <Scaling icon> To select an image width and height. Also displays the corresponding aspect ratio
+*  The paper plane icon to send a message
+* The paper clip icon to select a file to sent
+* The console icon to send AT commands to the transceiver
+* The scaling icon to select an image width and height. Also displays the corresponding aspect ratio
 
 ### AT Commands Interface
 
-The aim of this interface is to communicate with the transceiver by sending AT commands. Each entered command is interpreted by the transceiver and each answer is displayed. If the input is not an AT command it won't be interpreted. It used two text areas (JTextArea). AT commands can be found in EvoLogics manuals provided with the sofware. 
+The aim of this interface is to communicate with the transceiver by sending AT commands. Each entered command is interpreted by the transceiver and each answer is displayed. If the input is not an AT command it won't be interpreted. It used two text areas (JTextArea). AT commands can be found in EvoLogics manuals provided with the sofware.
+
+(A menu bar be found at the top of the windows where the user can find EvoLogics transceiver manuals, links to websites as Symbiosis project etc.) why not done in the main window ???????????
 
 ### Scaling Option Interface
 
 This interface provide to the user the choice of rescaling files to send. The user can choose default values of height and width or enter wanted values using two combo boxes (JComboBox). When the apply button is hit the aspect ratio (width/height) is displayed using a text field (JtextField).
-
-
 
 
 ## Back-end
@@ -42,7 +43,7 @@ The file can be modified acording to the wanted network architecture up to four 
 
 ### Sender side
 
-When the user hit the connect button the application is establishing a TCP connection with the transceiver by creating a socket on the transceiver address port 9200 waiting to bind.
+When the user hit the connect button the application is establishing a TCP connection with the transceiver by creating a socket on the transceiver IP address port 9200 waiting to bind.
 
 Sending data uses EvoLogics transceivers data mode where all incoming host data is treated as burst data.
 
@@ -68,7 +69,7 @@ In order for the receiver to differenciate messages from files, the first byte o
 
 It have been seen that if the emission of bytes is too fast, buffers of the reception transceiver are full after little time of transmission and data are lost. So, it has been decided to slow down emission with a 2 second delay between the emission of 1024 Kbytes data block.
 
-File are saved in ./ChatApp/Files/Received. Once the file is received an automatic message will be send to warn the sender that the operation has been done successfully. Otherwise, a message will be send notifying the failure. If the file is an image, when received a window will pop displaying it.
+File are saved in folder ./ChatApp/Files/Received. Once the file is received an automatic message will be send to warn the sender that the operation has been done successfully. Otherwise, a message will be send notifying the failure. If the file is an image, when received a window will pop displaying it.
 
 Image files can be rescaled acording to the needs of the user. It uses bilinear interpolation. If a file is rescaled, it is saved in the folder ./ChatApp/Files/Rescaled under .jpeg extension and sent with the name nameHeightxWidth.jpeg. It permits reducing file size and hence speed transmission (very effective for a file size > 50 Kbytes). The aspect ratio is also dislayed when the user hit the apply button. File rescaling is not enabled by default
 
@@ -88,4 +89,10 @@ In Advanced Device Settings --> Interface List : Addition of a zlib filter : zl
 
 ### SPIHT Compression
 
+The idea of making a progressive file transfert is reinforced by the fact that losses are likely to occur during a underwater communication. An attempt of file transfert using SPIHT algortihm had been .... but no finshed. 
+
+The code of classes Endcoding.java, List.java, Node.java and SPIHT.java in package SPIHT use the paper that can be find [here](https://www.creative-mathematics.cunbm.utcluj.ro/wp-content/uploads/2005_vol_14/creative_2005_14_087_094.pdf). We can question the readability of the code in the paper which can alterate the running of the algorithm.
+
+The algorithm needs DWT coefficient float array in input that can be calculte using [JWave](https://github.com/cscheiblich/JWave) github project (imported in the library folder of the application).
+Another class Pixels.class has been implemented to do the input image pixels processing A main class has been added to make tests. 
 
