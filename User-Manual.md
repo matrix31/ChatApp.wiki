@@ -1,3 +1,8 @@
-### User Manual of the application 
-To launch the application please do : 
+### User Manual  
+
+Please download the project using the .zip or by cloning this repository. 
+
+Simply launch the application using : 
+
+`java - jar ChatApp.jar`
 
