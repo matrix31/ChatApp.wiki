@@ -48,6 +48,8 @@ When the user hit the connect button the application is establishing a TCP conne
 
 Sending data uses EvoLogics transceivers data mode where all incoming host data is treated as burst data.
 
+When the sender is sending files, he/she can not chat in the same time. It has been a choice to not alterate the communication. 
+
 
 ### Receiver Side
 
@@ -55,6 +57,8 @@ Once the socket is created port 9200, a random source port is allocated to the c
 A timer of 15 seconds has been implemented in the thread to face packets losses when a file is being received. If timeout is detected the receiver will be notify and can ask for retransmission. 
 
 A listen mode has been implemented by setting a remote address of zero. It allows the user to listen to input streams from any sender. The remote address of the sender is then automatically set and data can be exchanged.
+
+When the receiver is receiving files, he/she cannot send any data in the same time.
 
 
 ### Processing on Data
