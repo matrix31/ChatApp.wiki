@@ -83,7 +83,7 @@ Image files can be rescaled acording to the needs of the user. It uses bilinear 
 
 ### EvoLogics Web Interface
 
-The interface had been modified to take into account compression of data to send. 
+The interface has been modified to take into account compression of data to send. 
 
 In Advanced Device Settings --> Interface List : Addition of a zlib filter : zlib –z   6   –b   1024
 
