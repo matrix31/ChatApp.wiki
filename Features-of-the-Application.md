@@ -71,9 +71,9 @@ In order for the receiver to differenciate messages from files, the first byte o
 
 It have been seen that if the emission of bytes is too fast, buffers of the reception transceiver are full after little time of transmission and data are lost. So, it has been decided to slow down emission with a 2 second delay between the emission of 1024 Kbytes data block.
 
-File are saved in folder ./ChatApp/Files/Received. Once the file is received an automatic message will be send to warn the sender that the operation has been done successfully. Otherwise, a message will be send notifying the failure. If the file is an image, when received a window will pop displaying it.
+File are saved in folder ./Files/Received. Once the file is received an automatic message will be send to warn the sender that the operation has been done successfully. Otherwise, a message will be send notifying the failure. If the file is an image, when received a window will pop displaying it.
 
-Image files can be rescaled acording to the needs of the user. It uses bilinear interpolation. If a file is rescaled, it is saved in the folder ./ChatApp/Files/Rescaled under .jpeg extension and sent with the name nameHeightxWidth.jpeg. It permits reducing file size and hence speed transmission (very effective for a file size > 50 Kbytes). The aspect ratio is also dislayed when the user hit the apply button. File rescaling is not enabled by default
+Image files can be rescaled acording to the needs of the user. It uses bilinear interpolation. If a file is rescaled, it is saved in the folder ./Files/Rescaled under .jpeg extension and sent with the name nameHeightxWidth.jpeg. It permits reducing file size and hence speed transmission (very effective for a file size > 50 Kbytes). The aspect ratio is also dislayed when the user hit the apply button. File rescaling is not enabled by default
 
 
 
