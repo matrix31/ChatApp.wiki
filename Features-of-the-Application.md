@@ -9,7 +9,7 @@ The main interface is composed by :
 * TextAreas to display dynamic texts using JTextArea
 * Labels for static texts and icons using JLabels
 * A connection button to start a conversation with a new user
-*( A menu bar for options on the top of the window application using JMenuBar)
+* A menu bar for options on the top of the window application using JMenuBar
 * A combo box which indicates the remote addresses of other users using JComboBox (static)
 
 For the icons : 
@@ -23,7 +23,6 @@ For the icons :
 
 The aim of this interface is to communicate with the transceiver by sending AT commands. Each entered command is interpreted by the transceiver and each answer is displayed. If the input is not an AT command it won't be interpreted. It used two text areas (JTextArea). AT commands can be found in EvoLogics manuals provided with the sofware.
 
-(A menu bar be found at the top of the windows where the user can find EvoLogics transceiver manuals, links to websites as Symbiosis project etc.) why not done in the main window ???????????
 
 ### Scaling Option Interface
 
@@ -53,27 +52,27 @@ Sending data uses EvoLogics transceivers data mode where all incoming host data 
 ### Receiver Side
 
 Once the socket is created port 9200, a random source port is allocated to the computer to enable the communication between the computer and the transceiver. A thread is then launched, constantly listening for input streams. It handles bytes processing and make the connection with interfaces.
-A timer of 15 seconds has been implemented in the thread to face packets losses when a file is being received.If timeout is detected the received will be notify and he can ask for retransmission. 
+A timer of 15 seconds has been implemented in the thread to face packets losses when a file is being received. If timeout is detected the receiver will be notify and can ask for retransmission. 
 
 A listen mode has been implemented by setting a remote address of zero. It allows the user to listen to input streams from any sender. The remote address of the sender is then automatically set and data can be exchanged.
 
 
 ### Processing on Data
 
-Every message and file from output stream is converted into bytes and divided in arrays of size 1024 bytes. Even if an array is not full data are still sent.  
+Every message and file from output stream is converted into bytes and divided into arrays of size 1024 bytes. Even if an array is not full, data is still sent.  
 
 In order for the receiver to differenciate messages from files, the first byte of the header represents the type of the stream.
 
-*  Messages : Header of 1 byte for data type + the string message encoded by a sequences of bytes
- * Files : Header of 1 byte for data type + x byte(s) encoding the name of the file + 1 byte for the lengh of the file name + y byte(s) encoding the file name + file data encoded by a sequence of bytes 
-* AT commands : No header. A sequence of character begenning by the GTES control sequence +++. The transceiver automatically interpret the command and return the answer. No processing added.
+*  Messages : Header of 1 byte for data type + the string message encoded by a sequence of bytes
+ * Files : Header of 1 byte for data type + x byte(s) encoding the name of the file + 1 byte for the length of the file name + y byte(s) encoding the file name + file data encoded by a sequence of bytes 
+* AT commands : No header. A sequence of characters begenning by the GTES control sequence +++. The transceiver automatically interpret the command and return the answer. No processing added.
 
 
 It have been seen that if the emission of bytes is too fast, buffers of the reception transceiver are full after little time of transmission and data are lost. So, it has been decided to slow down emission with a 2 second delay between the emission of 1024 Kbytes data block.
 
 File are saved in folder ./Files/Received. Once the file is received an automatic message will be send to warn the sender that the operation has been done successfully. Otherwise, a message will be send notifying the failure. If the file is an image, when received a window will pop displaying it.
 
-Image files can be rescaled acording to the needs of the user. It uses bilinear interpolation. If a file is rescaled, it is saved in the folder ./Files/Rescaled under .jpeg extension and sent with the name nameHeightxWidth.jpeg. It permits reducing file size and hence speed transmission (very effective for a file size > 50 Kbytes). The aspect ratio is also dislayed when the user hit the apply button. File rescaling is not enabled by default
+Image files can be rescaled acording to the needs of the user. It uses bilinear interpolation. If the sender wants to rescale a file, it is saved in the folder ./Files/Rescaled under .jpeg extension and sent with the name nameHeightxWidth.jpeg. It permits reducing file size and hence speed transmission (very effective for a file size > 50 Kbytes). The aspect ratio is also displayed when the user hit the apply button. File rescaling is not enabled by default.
 
 
 
@@ -91,7 +90,7 @@ In Advanced Device Settings --> Interface List : Addition of a zlib filter : zl
 
 ### SPIHT Compression
 
-The idea of making a progressive file transfert is reinforced by the fact that losses are likely to occur during a underwater communication. An approach of file transfert using SPIHT algortihm has been tempted but not finshed. 
+The idea of making a progressive file transfert is reinforced by the fact that losses are likely to occur during a underwater communication. An approach of file transfert using SPIHT algortihm has been tempted but not finished. 
 
 The code of classes Endcoding.java, List.java, Node.java and SPIHT.java in package SPIHT use the paper that can be find [here](https://www.creative-mathematics.cunbm.utcluj.ro/wp-content/uploads/2005_vol_14/creative_2005_14_087_094.pdf). We can question the readability of the code in the paper which can alterate the running of the algorithm.
 
